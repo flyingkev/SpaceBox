@@ -44,26 +44,89 @@ function boxList(){main.innerHTML=`<h2>Meine Kisten</h2>${btn('+ Kiste erstellen
 function renderBoxes(){const q=$('search').value;$
 ('results').innerHTML=boxes.map((b,i)=>matches(q,b.number,b.name,b.location,b.
 description)?`<div class="panel"><h3>📦 ${esc(boxLabel(b))}</h3><p>$
-{esc(b.location)} · ${items.filter(x=>x.boxId===b.id).length} Artikel</p><p>${esc(b.description)}</p><div class="actions">${btn('Öffnen',`openBox(${i})`)}${btn('Bearbeiten',`editBox(${i})`,'secondary')}${btn('Löschen',`deleteBox(${i})`,'danger')}</div></div>`:'').join('')||'<p>Keine Kisten gefunden.</p>'}
-function editBox(i=-1){if(!locations.length){alert('Bitte zuerst einen Lagerort anlegen.');return locationList()}const b=boxes[i]||{};main.innerHTML=`<h2>${i<0?'Neue Kiste':'Kiste bearbeiten'}</h2><div class="panel"><label>Kistennummer</label><input id="number" value="${esc(b.number)}" placeholder="z.B. 001"><label>Name</label><input id="name" value="${esc(b.name)}" placeholder="z.B. Weihnachtsdekoration"><label>Lagerort</label><select id="location">${locOpts(b.location)}</select><label>Beschreibung (optional)</label><textarea id="description">${esc(b.description)}</textarea><div class="actions">${btn('Speichern',`saveBox(${i})`)}${btn('Abbrechen','boxList()','secondary')}</div></div>`}
-function saveBox(i){const number=$('number').value.trim(),name=$('name').value.trim(),location=$('location').value,description=$('description').value.trim();if(!number||!name)return alert('Bitte Nummer und Namen eingeben.');if(boxes.some((b,j)=>j!==i&&b.number.toLowerCase()===number.toLowerCase()))return alert('Kistennummer existiert bereits.');const b={id:i<0?uid():boxes[i].id,number,name,location,description};if(i<0)boxes.push(b);else boxes[i]=b;items.forEach(x=>{if(x.boxId===b.id)x.location=location});save();boxList()}
-function openBox(i){const b=boxes[i];main.innerHTML=`<h2>📦 ${esc(boxLabel(b))}</h2><p>${esc(b.location)} · ${esc(b.description)}</p><div class="actions">${btn('+ Artikel hinzufügen',`editItem(-1,${i})`)}${btn('Kiste bearbeiten',`editBox(${i})`,'secondary')}${btn('Zurück','boxList()','secondary')}</div><h3>Inhalt</h3>${items.map((x,j)=>x.boxId===b.id?itemCard(x,j):'').join('')||'<p>Diese Kiste ist leer.</p>'}`}
-function deleteBox(i){if(items.some(x=>x.boxId===boxes[i].id))return alert('Bitte zuerst alle Artikel aus der Kiste verschieben.');if(confirm('Kiste löschen?')){boxes.splice(i,1);save();boxList()}}
-function itemCard(x,i){const b=boxOf(x);return `<div class="panel"><h3>${esc(x.name)}</h3><p>${esc(x.location)} · ${esc(x.category)}${b?' · 📦 '+esc(boxLabel(b)):''}</p><p>Menge: ${esc(x.quantity)}</p><div class="actions">${btn('Bearbeiten',`editItem(${i})`,'secondary')}${btn('Löschen',`deleteItem(${i})`,'danger')}</div></div>`}
+{esc(b.location)} · ${items.filter(x=>x.boxId===b.id).length} Artikel</p><p>$
+{esc(b.description)}</p><div class="actions">${btn('Öffnen',`openBox(${i})`)}$
+{btn('Bearbeiten',`editBox(${i})`,'secondary')}${btn('Löschen',`deleteBox($
+{i})`,'danger')}</div></div>`:'').join('')||'<p>Keine Kisten gefunden.</p>'}
+function editBox(i=-1){if(!locations.length){alert('Bitte zuerst einen 
+Lagerort anlegen.');return locationList()}const b=boxes[i]||{};main.innerHTML=`<h2>${i<0?'Neue Kiste':'Kiste bearbeiten'}</h2><div 
+class="panel"><label>Kistennummer</label><input id="number" value="$
+{esc(b.number)}" placeholder="z.B. 001"><label>Name</label><input id="name" value="${esc(b.name)}" placeholder="z.B. 
+Weihnachtsdekoration"><label>Lagerort</label><select id="location">$
+{locOpts(b.location)}</select><label>Beschreibung (optional)</label><textarea id="description">${esc(b.description)}</textarea><div class="actions">$
+{btn('Speichern',`saveBox(${i})`)}${btn('Abbrechen','boxList()','secondary')}
+</div></div>`}
+function saveBox(i){const number=$('number').value.trim(),name=$
+('name').value.trim(),location=$('location').value,description=$
+('description').value.trim();if(!number||!name)return alert('Bitte Nummer und 
+Namen eingeben.');if(boxes.some((b,j)=>j!
+==i&&b.number.toLowerCase()===number.toLowerCase()))return alert('Kistennummer existiert bereits.');const b={id:i<0?uid():boxes[i].id,number,name,location,description};if(i<0)boxes.push(b);else boxes[i]=b;items.forEach(x=>{if(x.boxId===b.id)x.location=location});save();bo
+xList()}
+function openBox(i){const b=boxes[i];main.innerHTML=`<h2>📦 
+${esc(boxLabel(b))}</h2><p>${esc(b.location)} · ${esc(b.description)}</p><div class="actions">${btn('+ Artikel hinzufügen',`editItem(-1,${i})`)}${btn('Kiste bearbeiten',`editBox(${i})`,'secondary')}$
+{btn('Zurück','boxList()','secondary')}</div><h3>Inhalt</h3>$
+{items.map((x,j)=>x.boxId===b.id?itemCard(x,j):'').join('')||'<p>Diese Kiste 
+ist leer.</p>'}`}
+function deleteBox(i){if(items.some(x=>x.boxId===boxes[i].id))return 
+alert('Bitte zuerst alle Artikel aus der Kiste 
+verschieben.');if(confirm('Kiste löschen?'))
+{boxes.splice(i,1);save();boxList()}}
+function itemCard(x,i){const b=boxOf(x);return `<div class="panel"><h3>$
+{esc(x.name)}</h3><p>${esc(x.location)} · ${esc(x.category)}${b?' · 📦 '+esc(boxLabel(b)):''}</p><p>Menge: ${esc(x.quantity)}</p><div class="actions">${btn('Bearbeiten',`editItem(${i})`,'secondary')}$
+{btn('Löschen',`deleteItem(${i})`,'danger')}</div></div>`}
 function itemList(){main.innerHTML=`<h2>Meine Artikel</h2>${btn('+ Artikel hinzufügen','editItem()')}<input id="search" placeholder="Artikel suchen …" oninput="renderItems()"><div id="results"></div>`;renderItems()}
-function renderItems(){const q=$('search').value;$('results').innerHTML=items.map((x,i)=>matches(q,x.name,x.location,x.category,boxOf(x)?boxLabel(boxOf(x)):'')?itemCard(x,i):'').join('')||'<p>Keine Artikel gefunden.</p>'}
-function editItem(i=-1,bi=-1){if(!locations.length){alert('Bitte zuerst einen Lagerort anlegen.');return locationList()}const x=items[i]||{},b=boxes[bi]||boxOf(x);main.innerHTML=`<h2>${i<0?'Artikel hinzufügen':'Artikel bearbeiten'}</h2><div class="panel"><label>Artikelname</label><input id="name" value="${esc(x.name)}"><label>Menge</label><input id="quantity" type="number" min="0" step="any" value="${esc(x.quantity??1)}"><label>Lagerort</label><select id="location" onchange="fillBoxes()">${locOpts(b?.location||x.location)}</select><label>Kiste</label><select id="box"></select><label>Kategorie</label><select id="category">${opt('','Keine Kategorie',x.category)}${categories.map(c=>opt(c,c,x.category)).join('')}</select><div class="actions">${btn('Speichern',`saveItem(${i})`)}${btn('Abbrechen','itemList()','secondary')}</div></div>`;fillBoxes(b?.id)}
-function fillBoxes(selected=''){$('box').innerHTML=opt('','Ohne Kiste',selected)+boxes.filter(b=>b.location===$('location').value).map(b=>opt(b.id,boxLabel(b),selected)).join('')}
-function saveItem(i){const name=$('name').value.trim(),quantity=Number($('quantity').value);if(!name)return alert('Bitte Artikelname eingeben.');if(!$('quantity').value||!Number.isFinite(quantity)||quantity<0)return alert('Ungültige Menge.');const x={...(items[i]||{}),name,quantity,location:$('location').value,category:$('category').value,boxId:$('box').value||null};if(i<0)items.push(x);else items[i]=x;save();itemList()}
+function renderItems(){const q=$('search').value;$
+('results').innerHTML=items.map((x,i)=>matches(q,x.name,x.location,x.category,
+boxOf(x)?boxLabel(boxOf(x)):'')?itemCard(x,i):'').join('')||'<p>Keine Artikel gefunden.</p>'}
+function editItem(i=-1,bi=-1){if(!locations.length){alert('Bitte zuerst einen Lagerort anlegen.');return locationList()}const x=items[i]||{},b=boxes[bi]||
+boxOf(x);main.innerHTML=`<h2>${i<0?'Artikel hinzufügen':'Artikel bearbeiten'}
+</h2><div class="panel"><label>Artikelname</label><input id="name" value="$
+{esc(x.name)}"><label>Menge</label><input id="quantity" type="number" min="0" step="any" value="${esc(x.quantity??1)}"><label>Lagerort</label><select 
+id="location" onchange="fillBoxes()">${locOpts(b?.location||x.location)}</
+select><label>Kiste</label><select id="box"></select><label>Kategorie</
+label><select id="category">${opt('','Keine Kategorie',x.category)}$
+{categories.map(c=>opt(c,c,x.category)).join('')}</select><div class="actions">${btn('Speichern',`saveItem(${i})`)}$
+{btn('Abbrechen','itemList()','secondary')}</div></div>`;fillBoxes(b?.id)}
+function fillBoxes(selected=''){$('box').innerHTML=opt('','Ohne Kiste',selected)+boxes.filter(b=>b.location===$
+('location').value).map(b=>opt(b.id,boxLabel(b),selected)).join('')}
+function saveItem(i){const name=$('name').value.trim(),quantity=Number($
+('quantity').value);if(!name)return alert('Bitte Artikelname eingeben.');if(!$
+('quantity').value||!Number.isFinite(quantity)||quantity<0)return 
+alert('Ungültige Menge.');const x={...(items[i]||{}),name,quantity,location:$
+('location').value,category:$('category').value,boxId:$('box').value||
+null};if(i<0)items.push(x);else items[i]=x;save();itemList()}
 function deleteItem(i){if(confirm('Artikel löschen?')){items.splice(i,1);save();itemList()}}
-function locationList(){main.innerHTML=`<h2>Meine Lagerorte</h2><div class="panel"><label>Neuer Lagerort</label><input id="newName" placeholder="z.B. Keller">${btn('Speichern','addName(true)')}</div>${locations.map((l,i)=>`<div class="panel"><h3>${esc(l)}</h3><p>${boxes.filter(b=>b.location===l).length} Kisten · ${items.filter(x=>x.location===l).length} Artikel</p>${btn('Löschen',`deleteName(true,${i})`,'danger')}</div>`).join('')}`}
-function categoryList(){main.innerHTML=`<h2>Kategorien</h2><div class="panel"><label>Neue Kategorie</label><input id="newName">${btn('Hinzufügen','addName(false)')}</div>${categories.map((c,i)=>`<div class="panel"><h3>${esc(c)}</h3>${btn('Löschen',`deleteName(false,${i})`,'danger')}</div>`).join('')}`}
-function addName(isLoc){const a=isLoc?locations:categories,n=$('newName').value.trim();if(!n)return alert('Bitte Namen eingeben.');if(a.includes(n))return alert('Existiert bereits.');a.push(n);save();isLoc?locationList():categoryList()}
-function deleteName(isLoc,i){const a=isLoc?locations:categories,n=a[i];if(items.some(x=>x[isLoc?'location':'category']===n)||(isLoc&&boxes.some(b=>b.location===n)))return alert('Wird noch verwendet. Bitte zuerst verschieben.');if(confirm('Eintrag löschen?')){a.splice(i,1);save();isLoc?locationList():categoryList()}}
-function backup(){main.innerHTML=`<h2>Datensicherung</h2><div class="panel"><p>Deine Daten bleiben in diesem Browser. Sichere sie regelmäßig als Datei.</p>${btn('Sicherung exportieren','exportData()')}</div><div class="panel"><h3>Sicherung wiederherstellen</h3><p>Achtung: Der Import ersetzt alle aktuellen Daten.</p><input type="file" id="file" accept=".json,application/json">${btn('Sicherung importieren','importData()')}</div>`}
-function exportData(){const url=URL.createObjectURL(new Blob([JSON.stringify({locations,categories,items,boxes},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='BoxSpace-Sicherung-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-async function importData(){const f=$('file').files[0];if(!f)return alert('Bitte Datei auswählen.');try{const d=JSON.parse(await f.text());const strings=a=>Array.isArray(a)&&a.every(v=>typeof v==='string');if(!strings(d.locations)||!strings(d.categories)||!Array.isArray(d.items)||!Array.isArray(d.boxes)||!d.boxes.every(b=>b&&['id','number','name','location'].every(k=>typeof b[k]==='string')&&d.locations.includes(b.location))||!d.items.every(x=>x&&typeof x.name==='string'&&Number.isFinite(x.quantity)&&x.quantity>=0&&d.locations.includes(x.location)&&(!x.boxId||d.boxes.some(b=>b.id===x.boxId&&b.location===x.location))))throw Error();if(!confirm('Alle aktuellen Daten durch diese Sicherung ersetzen?'))return;({locations,categories,items,boxes}=d);if(save())alert('Sicherung importiert.');dashboard()}catch(e){alert('Ungültige Sicherungsdatei.')}}
+function locationList(){main.innerHTML=`<h2>Meine Lagerorte</h2><div 
+class="panel"><label>Neuer Lagerort</label><input id="newName" 
+placeholder="z.B. Keller">${btn('Speichern','addName(true)')}</div>$
+{locations.map((l,i)=>`<div class="panel"><h3>${esc(l)}</h3><p>${boxes.filter(b=>b.location===l).length} Kisten · $
+{items.filter(x=>x.location===l).length} Artikel</p>$
+{btn('Löschen',`deleteName(true,${i})`,'danger')}</div>`).join('')}`}
+function categoryList(){main.innerHTML=`<h2>Kategorien</h2><div 
+class="panel"><label>Neue Kategorie</label><input id="newName">$
+{btn('Hinzufügen','addName(false)')}</div>${categories.map((c,i)=>`<div class="panel"><h3>${esc(c)}</h3>${btn('Löschen',`deleteName(false,$
+{i})`,'danger')}</div>`).join('')}`}
+function addName(isLoc){const a=isLoc?locations:categories,n=$
+('newName').value.trim();if(!n)return alert('Bitte Namen eingeben.');if(a.includes(n))return alert('Existiert bereits.');a.push(n);save();isLoc?locationList():categoryList()}
+function deleteName(isLoc,i){const a=isLoc?locations:categories,n=a[i];if(items.some(x=>x[isLoc?'location':'category']===
+n)||(isLoc&&boxes.some(b=>b.location===n)))return alert('Wird noch verwendet. 
+Bitte zuerst verschieben.');if(confirm('Eintrag löschen?')){a.splice(i,1);save();isLoc?locationList():categoryList()}}
+function backup(){main.innerHTML=`<h2>Datensicherung</h2><div 
+class="panel"><p>Deine Daten bleiben in diesem Browser. Sichere sie regelmäßig 
+als Datei.</p>${btn('Sicherung exportieren','exportData()')}</div><div 
+class="panel"><h3>Sicherung wiederherstellen</h3><p>Achtung: Der Import 
+ersetzt alle aktuellen Daten.</p><input type="file" id="file" accept=".json,application/json">${btn('Sicherung importieren','importData()')}</div>`}
+function exportData(){const url=URL.createObjectURL(new Blob([JSON.stringify({locations,categories,items,boxes},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='BoxSpace-Sicherung-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeOb
+jectURL(url),1000)}
+async function importData(){const f=$('file').files[0];if(!f)return 
+alert('Bitte Datei auswählen.');try{const d=JSON.parse(await f.text());const strings=a=>Array.isArray(a)&&a.every(v=>typeof v==='string');if(!
+strings(d.locations)||!strings(d.categories)||!Array.isArray(d.items)||!
+Array.isArray(d.boxes)||!
+d.boxes.every(b=>b&&['id','number','name','location'].every(k=>typeof b[k]==='string')&&d.locations.includes(b.location))||!
+d.items.every(x=>x&&typeof x.name==='string'&&Number.isFinite(x.quantity)&&x.quantity>=0&&d.locations.inc
+ludes(x.location)&&(!x.boxId||
+d.boxes.some(b=>b.id===x.boxId&&b.location===x.location))))throw Error();if(!
+confirm('Alle aktuellen Daten durch diese Sicherung ersetzen?'))return;
+({locations,categories,items,boxes}=d);if(save())alert('Sicherung importiert.');dashboard()}catch(e){alert('Ungültige Sicherungsdatei.')}}
 dashboard();
-</script>
-</body>
-</html>
+</script></body></html>
