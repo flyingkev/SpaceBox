@@ -1,0 +1,2 @@
+# SpaceBox
+Meine digitale Lagerverwaltung
